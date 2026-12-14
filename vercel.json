@@ -1,0 +1,53 @@
+{
+  "version": 2,
+  "buildCommand": "npm install --save-exact --include=dev && npm run build",
+  "installCommand": "npm install --save-exact --include=dev",
+  "framework": "nextjs",
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/next",
+      "config": {
+        "eslint": {
+          "ignoreDuringBuilds": true
+        },
+        "typescript": {
+          "ignoreBuildErrors": true
+        }
+      }
+    }
+  ],
+  "headers": [
+    {
+      "source": "/api/stripe/webhook",
+      "headers": [
+        {
+          "key": "x-vercel-skip-authorization",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "source": "/api/stripe/test-webhook",
+      "headers": [
+        {
+          "key": "x-vercel-skip-authorization",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "source": "/webhooks/stripe",
+      "headers": [
+        {
+          "key": "x-vercel-skip-authorization",
+          "value": "1"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/webhooks/stripe", "destination": "/api/stripe/webhook" },
+    { "source": "/webhooks/stripe-test", "destination": "/api/stripe/test-webhook" }
+  ]
+} 
